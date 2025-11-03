@@ -12,10 +12,11 @@ const useListenMessages = () => {
 			newMessage.shouldShake = true;
 			const sound = new Audio(notificationSound);
 			sound.play();
-			setMessages([...messages, newMessage]);
+			// Use functional update to avoid stale closure
+			setMessages((prevMessages) => [...prevMessages, newMessage]);
 		});
 
 		return () => socket?.off("newMessage");
-	}, [socket, setMessages, messages]);
+	}, [socket, setMessages]); // Remove 'messages' from dependencies
 };
 export default useListenMessages;
